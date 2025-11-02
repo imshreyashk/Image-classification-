@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Person Classifier</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./dropzone.min.css">
+    <link rel="stylesheet" href="./app.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-light bg-light justify-content-center">
+        <a class="navbar-brand" href="#">Image Classifier</a>
+    </nav>
+
+    <div class="container">
+        <div class="row text-center"> 
+            
+            <div class="col-4 col-sm-3 card-wrapper mb-3" data-player="beckham">
+                <div class="card border-0">
+                    <div class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image">
+                        <img class="w-100 h-100" src="image/beckham.jpg" alt="beckham">
+                    </div>
+                    <div class="card-body text-center mt-2 p-0">
+                        <h4 class="text-uppercase card-title">David Beckham</h4>
+                    </div>
+                </div>
+            </div> 
+            
+            <div class="col-4 col-sm-3 card-wrapper mb-3" data-player="margot robbie">
+                <div class="card border-0">
+                    <div class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image">
+                        <img class="w-100 h-100" src="image/margot.jpg" alt="margot robbie">
+                    </div>
+                    <div class="card-body text-center mt-2 p-0">
+                        <h4 class="text-uppercase card-title">Margot Robbie</h4>
+                    </div>
+                </div>
+            </div> 
+            
+            <div class="col-4 col-sm-3 card-wrapper mb-3" data-player="the weeknd">
+                <div class="card border-0">
+                    <div class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image">
+                        <img class="w-100 h-100" src="image/weeknd.jpg" alt="the weeknd">
+                    </div>
+                    <div class="card-body text-center mt-2 p-0">
+                        <h4 class="text-uppercase card-title">The Weeknd</h4>
+                    </div>
+                </div>
+            </div> 
+
+            <div class="col-4 col-sm-3 card-wrapper mb-3" data-player="cristiano ronaldo">
+                <div class="card border-0">
+                    <div class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image">
+                        <img class="w-100 h-100" src="image/cristiano.jpg" alt="cristiano ronaldo">
+                    </div>
+                    <div class="card-body text-center mt-2 p-0">
+                        <h4 class="text-uppercase card-title">Cristiano Ronaldo</h4>
+                    </div>
+                </div>
+            </div> 
+
+            <div class="col-4 col-sm-3 card-wrapper mb-3" data-player="daniel craig">
+                <div class="card border-0">
+                    <div class="position-relative rounded-circle overflow-hidden mx-auto custom-circle-image">
+                        <!-- FIXED: Removed space in image path -->
+                        <img class="w-100 h-100" src="image/daniel_craig.jpg" alt="daniel craig">
+                    </div>
+                    <div class="card-body text-center mt-2 p-0">
+                        <h4 class="text-uppercase card-title">Daniel Craig</h4>
+                    </div>
+                </div>
+            </div>
+            
+            </div> 
+        <div class="row mt-5 justify-content-center"> 
+            
+            <div class="col-12 col-sm-8 col-md-6"> 
+                <div class="row">
+                    <div class="col-12">
+                        <form action="/file-upload" class="dropzone" id="dropzone">
+                            <div class="dz-message needsclick">
+                                <div>
+                                    <img src="./images/upload.png" width="50" height="50" alt="Upload icon"><br>
+                                    <span>Drop an image here or click to upload</span>
+                                </div>
+                                <span class="note needsclick"></span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-6 mx-auto">
+                        <button id="submitBtn" type="button" class="btn btn-success btn-block">Classify</button>
+                    </div>
+                </div>
+            </div>
+            </div>
+        <div class="row mt-4 justify-content-center">
+            
+            <div class="col-12 col-md-6 error" id="error">
+                <p>Can't classify image. Classifier was not able to detect face and two eyes properly</p>     
+            </div>
+
+            <div class="col-12 col-md-6" id="resultHolder">
+                </div>
+            
+            <div class="col-12 col-md-6 mt-4" id="divClassTable">
+                <table id="classTable" class="w-100">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Probability Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>David Beckham</td><td id="score_beckham"></td></tr>
+                        <tr><td>Margot Robbie</td><td id="score_margot_robbie"></td></tr>
+                        <tr><td>The Weeknd</td><td id="score_the_weeknd"></td></tr>
+                        <tr><td>Cristiano Ronaldo</td><td id="score_cristiano_ronaldo"></td></tr>
+                        <tr><td>Daniel Craig</td><td id="score_daniel_craig"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+    </body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+<script src="./dropzone.min.js"></script>
+<script src="./app.js"></script>
+</html>

@@ -1,0 +1,115 @@
+/*
+ * =================================================================
+ * ORIGINAL STYLING WITH REDUCED FONT SIZES
+ * =================================================================
+ */
+
+.card-wrapper {
+    margin: 5% 0;
+}
+
+/* You can adjust the image size by increasing/decreasing the width, height */
+/* NOTE: Retaining this block for compatibility, though you switched to rectangular format */
+/* * CRITICAL FIX: Ensures the circle scales perfectly inside its column 
+ * on ALL devices, especially mobile.
+ */
+.custom-circle-image {
+    /* **DELETE** any fixed 'width' or 'height' like 10vw or 120px */
+    width: 100%; /* Take 100% of the small column width */
+    padding-top: 100%; /* Maintains a perfect circle/square aspect ratio */
+    position: relative;
+    
+    /* Keeping the rest of your circular styling */
+    border-radius: 50%;
+    overflow: hidden; 
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5); /* Neon glow */
+    border: 3px solid #161b22; 
+    margin: 0 auto; /* Center it */
+}
+
+/* Ensure the image fills the 100% space */
+.custom-circle-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* REDUCED SIZE: Slightly smaller and cleaner title */
+.card-title {
+    letter-spacing: 1.1px;
+    font-size: 14px; /* Reduced from default */
+    font-weight: 600; /* Added for clarity */
+}
+
+/* REDUCED SIZE: Made the body text significantly smaller */
+.card-text {
+    font-family: MerriweatherRegular, serif; /* Ensured fallback font for clarity */
+    font-size: 12px; /* Set to 12px as requested/already present */
+    line-height: 1.4; /* Slightly better line height for readability */
+    color: #b0b0b0; /* Assuming a dark mode color for contrast */
+}
+
+.dropzone {
+    border-style: dashed;
+}
+
+/* Update the image container for better mobile scaling */
+.custom-image-container {
+    width: 100%; /* KEY CHANGE: Always take full width of the parent column */
+    padding-top: 100%; /* Keeps it a perfect square based on 100% width */
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px; 
+    border: 1px solid #30363d;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure the image itself scales perfectly inside the container */
+.custom-image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* KEY CHANGE: 100% of container width */
+    height: 100%; /* KEY CHANGE: 100% of container height */
+    object-fit: cover;
+    filter: brightness(0.95);
+    transition: none; 
+}
+
+/* Optional: If you had any specific desktop-only sizing for the original .custom-circle-image, remove it, 
+   or ensure it's not overriding the above 100% rules. */
+
+/* REDUCED SIZE: Made the error text much smaller */
+.error {
+    font-family: MerriweatherRegular, serif;
+    font-size: 16px; /* Reduced from 30px to a more reasonable 16px */
+    line-height: normal; /* Simplified line-height */
+    color: #4CAF50; /* Changed color to neon green accent for high-tech error look */
+    text-align: center;
+    font-weight: bold;
+}
+
+#classTable {
+    font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px; /* NEW: Set default table text size to small */
+}
+
+#classTable td, #classTable th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+#classTable th {
+    padding-top: 10px; /* Slightly reduced padding */
+    padding-bottom: 10px; /* Slightly reduced padding */
+    text-align: left;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 12px; /* NEW: Small size for table header */
+    text-transform: uppercase;
+}
